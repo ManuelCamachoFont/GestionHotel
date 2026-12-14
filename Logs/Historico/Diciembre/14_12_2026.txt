@@ -1,0 +1,12 @@
+[14/12/2026 15:46:37] [Manuel] [INFO] [Principal] [-] Inicio de la aplicación
+[14/12/2026 15:46:48] [Manuel] [INFO] [Controlador] [-] Consulta de clientes: 0 resultados
+[14/12/2026 15:47:03] [Manuel] [INFO] [Controlador] [-] Consulta de clientes: 0 resultados
+[14/12/2026 15:47:49] [Manuel] [INFO] [Controlador] [48952611D] Alta del cliente Manuel Camacho
+[14/12/2026 15:47:53] [Manuel] [INFO] [Controlador] [-] Consulta de clientes: 1 resultados
+[14/12/2026 15:48:12] [Manuel] [INFO] [Controlador] [-] Consulta de clientes: 1 resultados
+[14/12/2026 15:48:23] [Manuel] [INFO] [Controlador] [48952611D] Baja del cliente 2
+[14/12/2026 15:48:24] [Manuel] [INFO] [Controlador] [-] Consulta de clientes: 0 resultados
+[14/12/2026 15:55:41] [Manuel] [INFO] [Principal] [-] Inicio de la aplicación
+[14/12/2026 15:55:42] [Manuel] [INFO] [Controlador] [-] Consulta de clientes: 0 resultados
+[14/12/2026 15:55:47] [Manuel] [INFO] [Controlador] [-] Cierre de la aplicación
+[14/12/2026 16:00:32] [Manuel] [INFO] [Controlador] [-] Cierre de la aplicación
