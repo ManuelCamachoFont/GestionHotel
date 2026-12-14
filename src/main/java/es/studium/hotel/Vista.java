@@ -4,17 +4,21 @@ import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Component;
+import java.awt.Cursor;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
+import java.awt.Image;
 import java.awt.event.ActionListener;
+import java.net.URL;
 import java.util.List;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.BoxLayout;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -30,6 +34,7 @@ public class Vista {
 	public static final String CONSULTA = "CONSULTA";
 
 	private static final Color AZUL = new Color(15, 32, 66);
+	private static final Color AZUL_OSCURO = new Color(9, 20, 44);
 	private static final Color AZUL_CLARO = new Color(32, 58, 104);
 	private static final Color DORADO = new Color(212, 175, 55);
 	private static final Color BLANCO = Color.WHITE;
@@ -38,8 +43,8 @@ public class Vista {
 	private CardLayout paneles = new CardLayout();
 	private JPanel panelPrincipal = new JPanel(paneles);
 
-	private JButton btnRegistrar = crearBoton("Registrar Cliente");
-	private JButton btnConsultar = crearBoton("Consultar Clientes");
+	private JButton btnRegistrar = crearBoton("Registrar Cliente", "registrar.png");
+	private JButton btnConsultar = crearBoton("Consultar Clientes", "consultar.png");
 
 	private JLabel lblTituloRegistro = crearTitulo("Registrar cliente", 24);
 	private JLabel lblModificando = new JLabel();
@@ -48,11 +53,11 @@ public class Vista {
 	private JTextField txtEmail = new JTextField(20);
 	private JTextField txtDni = new JTextField(20);
 	private JTextField txtClave = new JTextField(20);
-	private JButton btnGuardar = crearBoton("Registrar");
-	private JButton btnVolverRegistro = crearBoton("Volver");
+	private JButton btnGuardar = crearBoton("Registrar", "guardar.png");
+	private JButton btnVolverRegistro = crearBoton("Volver", "volver.png");
 
 	private JPanel panelLista = new JPanel();
-	private JButton btnVolverConsulta = crearBoton("Volver");
+	private JButton btnVolverConsulta = crearBoton("Volver", "volver.png");
 
 	public Vista() {
 		panelPrincipal.add(crearPanelHome(), HOME);
@@ -65,13 +70,23 @@ public class Vista {
 		ventana.setLocationRelativeTo(null);
 		ventana.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 
+		ImageIcon icono = cargarImagen("logo.png", 64, 64);
+		if (icono != null) {
+			ventana.setIconImage(icono.getImage());
+		}
+
 		mostrarPanel(HOME);
 		ventana.setVisible(true);
 	}
 
-	private JPanel crearPanelHome() {
-		JPanel panel = crearPanelFondo();
+	private JLabel crearPanelHome() {
+		JLabel panel = new JLabel(cargarImagen("fondo.jpg", 900, 550));
+		panel.setOpaque(true);
+		panel.setBackground(AZUL);
 		panel.setLayout(new BoxLayout(panel, BoxLayout.Y_AXIS));
+
+		JLabel lblLogo = new JLabel(cargarImagen("logo.png", 130, 130));
+		lblLogo.setAlignmentX(Component.CENTER_ALIGNMENT);
 
 		JLabel lblBienvenida = crearTitulo("Bienvenido al panel de administración del Hotel MCF", 28);
 		lblBienvenida.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -89,10 +104,12 @@ public class Vista {
 		botones.setMaximumSize(new Dimension(Integer.MAX_VALUE, 60));
 
 		panel.add(Box.createVerticalGlue());
+		panel.add(lblLogo);
+		panel.add(Box.createVerticalStrut(20));
 		panel.add(lblBienvenida);
 		panel.add(Box.createVerticalStrut(15));
 		panel.add(lblInstrucciones);
-		panel.add(Box.createVerticalStrut(50));
+		panel.add(Box.createVerticalStrut(40));
 		panel.add(botones);
 		panel.add(Box.createVerticalGlue());
 		return panel;
@@ -138,7 +155,7 @@ public class Vista {
 		panel.add(cabecera, BorderLayout.NORTH);
 		panel.add(centro, BorderLayout.CENTER);
 		panel.add(botones, BorderLayout.SOUTH);
-		return panel;
+		return ponerCabecera(panel);
 	}
 
 	private JPanel crearPanelConsulta() {
@@ -160,6 +177,30 @@ public class Vista {
 		panel.add(crearTitulo("Clientes registrados", 24), BorderLayout.NORTH);
 		panel.add(scroll, BorderLayout.CENTER);
 		panel.add(botones, BorderLayout.SOUTH);
+		return ponerCabecera(panel);
+	}
+
+	private JPanel ponerCabecera(JPanel contenido) {
+		JLabel lblLogo = new JLabel(cargarImagen("logo.png", 40, 40));
+
+		JLabel lblNombre = new JLabel("Hotel MCF");
+		lblNombre.setFont(new Font("Serif", Font.BOLD, 22));
+		lblNombre.setForeground(DORADO);
+
+		JLabel lblSeccion = new JLabel("|  Panel de administración");
+		lblSeccion.setFont(new Font("SansSerif", Font.PLAIN, 14));
+		lblSeccion.setForeground(BLANCO);
+
+		JPanel cabecera = new JPanel(new FlowLayout(FlowLayout.LEFT, 12, 8));
+		cabecera.setBackground(AZUL_OSCURO);
+		cabecera.setBorder(BorderFactory.createMatteBorder(0, 0, 2, 0, DORADO));
+		cabecera.add(lblLogo);
+		cabecera.add(lblNombre);
+		cabecera.add(lblSeccion);
+
+		JPanel panel = new JPanel(new BorderLayout());
+		panel.add(cabecera, BorderLayout.NORTH);
+		panel.add(contenido, BorderLayout.CENTER);
 		return panel;
 	}
 
@@ -185,17 +226,18 @@ public class Vista {
 					+ " | Clave: " + cliente.getClave() + "</html>");
 			lblDatos.setForeground(BLANCO);
 
-			JButton btnModificar = crearBoton("Modificar");
+			JButton btnModificar = crearBoton("Modificar", "modificar.png");
 			btnModificar.setActionCommand("MODIFICAR_" + cliente.getIdCliente());
 			btnModificar.addActionListener(listener);
 
-			JButton btnEliminar = crearBoton("Eliminar");
+			JButton btnEliminar = crearBoton("Eliminar", "eliminar.png");
 			btnEliminar.setActionCommand("ELIMINAR_" + cliente.getIdCliente());
 			btnEliminar.addActionListener(listener);
 
-			JPanel botones = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
+			JPanel botones = new JPanel(new GridBagLayout());
 			botones.setOpaque(false);
 			botones.add(btnModificar);
+			botones.add(Box.createHorizontalStrut(10));
 			botones.add(btnEliminar);
 
 			fila.add(lblDatos, BorderLayout.CENTER);
@@ -273,13 +315,25 @@ public class Vista {
 		return etiqueta;
 	}
 
-	private JButton crearBoton(String texto) {
+	private JButton crearBoton(String texto, String icono) {
 		JButton boton = new JButton(texto);
+		boton.setIcon(cargarImagen(icono, 20, 20));
+		boton.setIconTextGap(8);
 		boton.setBackground(DORADO);
 		boton.setForeground(AZUL);
 		boton.setFont(new Font("SansSerif", Font.BOLD, 14));
 		boton.setFocusPainted(false);
+		boton.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
 		return boton;
+	}
+
+	private ImageIcon cargarImagen(String nombre, int ancho, int alto) {
+		URL ruta = getClass().getResource("/imagenes/" + nombre);
+		if (ruta == null) {
+			return null;
+		}
+		Image imagen = new ImageIcon(ruta).getImage().getScaledInstance(ancho, alto, Image.SCALE_SMOOTH);
+		return new ImageIcon(imagen);
 	}
 
 	public JFrame getVentana() {

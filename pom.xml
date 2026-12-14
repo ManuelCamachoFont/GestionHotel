@@ -11,7 +11,12 @@
             <artifactId>mysql-connector-j</artifactId>
             <version>26.10.0</version>
         </dependency>
-    </dependencies>  
+        <dependency>
+            <groupId>com.formdev</groupId>
+            <artifactId>flatlaf</artifactId>
+            <version>3.8</version>
+        </dependency>
+    </dependencies>
   <properties>
         <maven.compiler.source>25</maven.compiler.source>
         <maven.compiler.target>25</maven.compiler.target>

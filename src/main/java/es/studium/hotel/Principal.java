@@ -1,8 +1,16 @@
 package es.studium.hotel;
 
+import javax.swing.UIManager;
+
+import com.formdev.flatlaf.FlatDarkLaf;
+
 public class Principal {
 
 	public static void main(String[] args) {
+		FlatDarkLaf.setup();
+		UIManager.put("Button.arc", 15);
+		UIManager.put("Component.arc", 10);
+
 		try {
 
 			Modelo modelo = new Modelo();
