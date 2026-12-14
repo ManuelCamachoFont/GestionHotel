@@ -10,6 +10,9 @@ public class Principal {
 		FlatDarkLaf.setup();
 		UIManager.put("Button.arc", 15);
 		UIManager.put("Component.arc", 10);
+		UIManager.put("OptionPane.yesButtonText", "Sí");
+		UIManager.put("OptionPane.noButtonText", "No");
+		UIManager.put("OptionPane.okButtonText", "Aceptar");
 
 		try {
 
